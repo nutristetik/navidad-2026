@@ -1,5 +1,5 @@
 // Navidad 2026 — service worker (offline)
-const VER = '1e69353fd2';
+const VER = 'a47e5e16fb';
 const SHELL = 'vn26-shell-' + VER;
 const PHOTOS = 'vn26-photos-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './c.bin',
@@ -29,6 +29,10 @@ self.addEventListener('fetch', e => {
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req).then(r => { c.put(req.url, r.clone()); return r; }))));
+    return;
+  }
+  if (url.hostname === 'drive.google.com' && url.pathname === '/thumbnail') {
+    e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req.url, { mode: 'no-cors' }).then(r => { c.put(req.url, r.clone()); return r; }))));
     return;
   }
   if (url.hostname.endsWith('wikimedia.org')) {

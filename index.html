@@ -299,6 +299,21 @@ button,a,.btn{touch-action:manipulation}
 .sheet ol b{color:var(--tx)}
 .btn svg{flex:none}
 .btn.gold svg{color:#fff}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chipb{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card2);font-weight:700;font-size:14px}
+.chipb.on{background:var(--pine);color:#fff}
+.sel{width:100%;min-height:48px;margin-top:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);padding:0 12px;font:600 15px var(--sans);color:var(--tx)}
+.btn.big{min-height:54px;font-size:16px;padding:0 20px;width:100%;justify-content:center}
+.uprow{margin-top:14px}
+.galhead{display:flex;align-items:center;justify-content:space-between;margin:26px 6px 12px}
+.galday h4{font-family:var(--serif);font-size:18px;margin:16px 4px 8px}
+.galday h4 span{font-family:var(--sans);font-size:12px;color:var(--tx3);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:16px;overflow:hidden}
+.ph{position:relative;aspect-ratio:1;background:#e8dfd2;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .play{position:absolute;inset:auto 6px 6px auto;font-style:normal;color:#fff;background:rgba(0,0,0,.55);border-radius:999px;padding:2px 8px;font-size:12px}
+label.btn,label.tile{cursor:pointer}
 </style>
 </head>
 <body>
@@ -323,6 +338,7 @@ button,a,.btn{touch-action:manipulation}
   <section class="view" id="v-dias"></section>
   <section class="view" id="v-billetes"></section>
   <section class="view" id="v-comer"></section>
+  <section class="view" id="v-fotos"></section>
   <section class="view" id="v-mas"></section>
 </main>
 
@@ -330,7 +346,7 @@ button,a,.btn{touch-action:manipulation}
   <button data-v="hoy" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Hoy</button>
   <button data-v="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Días</button>
   <button data-v="billetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>Billetes</button>
-  <button data-v="comer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-3 5-3 8h3v10"/></svg>Comer</button>
+  <button data-v="fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Fotos</button>
   <button data-v="mas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
 </nav>
 
@@ -339,11 +355,12 @@ button,a,.btn{touch-action:manipulation}
   <div class="hint">Toca la imagen para ampliar. Sube el brillo de la pantalla al mostrar el código.</div>
   <div class="sc" id="vScroll"></div>
 </div>
+<input type="file" id="picker" accept="image/*,video/*" multiple hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="snowfall" aria-hidden="true"></div>
 
 <script>
-const PUB = {"salt": "d25GnrxQaGQRzsHThYuyJQ==", "iter": 310000, "check": "efc1m9SXdP0/jL0RF6PagORGE5wTutJYMTNXs4l9ox+gdnA=", "lock": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao\u00fbt_2014_(2).jpg?width=1280", "photos": ["https://commons.wikimedia.org/wiki/Special:FilePath/2014_-_Sobrino_de_Bot\u00edn_(Casa_Bot\u00edn)_Restaurant,_Madrid,_Spain_(_Ank_Kumar_)_03.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/22-06-26_Spielzeugmuseum_N\u00fcrnberg.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/24.09.91_Rothenburg_ob_der_Tauber_212.074_(14764375229).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye_de_Saint-Germain-des-Pr\u00e9s_140131_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Aeropuertojosejoaquindeolmedo.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Alter_Peter_&_Christkindlmarkt.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Angelina_rue_de_Rivoli.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Arc_de_Triomphe_-_Ao\u00fbt_2026.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Augustiner_19-05-24_1135.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/BMW_Welt,_M\u00fanich,_Alemania16.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Bus_stop_Gare_de_Marne-la-Vall\u00e9e_Chessy_Nord,_Chessy,_2026.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Christkindlesmarkt_nuernberg.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Cologne_Rheinufer_Frankenwerft_Abend.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Cortylandia_2008_Sol_Madrid_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd_in_the_Jardin_des_Tuileries,_Paris_July_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/DB_ICE_1_M\u00fcnchen_Hauptbahnhof_2015_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Deutsches_Museum,_Museumsinsel_-_geo.hlipp.de_-_201.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Deutsches_Museum_Portrait_4.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Du_Pain_et_des_Id\u00e9es,_34_rue_Yves_Toudic,_75010_Paris,_September_2017.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Fruit_shop,_Rue_Cler,_Paris_12_April_2011.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Gare-de-Paris-Nord-2026-06-msu--2418.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Gran_V\u00eda_(Madrid)_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Imhoff-Schokoladenmuseum,_K\u00f6ln-0988.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Kaufingerstra\u00dfe_2014-08-02.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Koeln_Hauptbahnhof_Luftaufnahme.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00e4the_Wohlfahrt_Weihnachtsdorf_in_Rothenburg_ob_der_Tauber.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6ln_-_Alter_Markt_03_ies.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6ln_-_Heumarkt_von_S\u00fcdwesten.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6lner_Dom_-_Westfassade_2022_ohne_Ger\u00fcst-0968_b.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao\u00fbt_2014_(2).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Ladur\u00e9e,_Champs-\u00c9lys\u00e9es_2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Le_sacre_coeur.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Madrid_Plaza_Mayor_(48733706273).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Marienplatz_M\u00fcnchen_Weihnachten_2013.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_San_Miguel_2025.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Monumento_a_Alfonso_XII_de_Espa\u00f1a_en_los_Jardines_del_Retiro_-_04.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Munich_Airport_Aerial_View_T1_T2_MAC.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_del_Prado_2016_(25185969599).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/M\u00fcnchen_Residenz_Kaiserhof_532.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Neues_Rathaus_M\u00fcnchen_2018.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Notre-Dame_de_Paris,_4_October_2017.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Nuremberg.Central_railway_station.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberg_Burg_ArM.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberg_Sinwellturm_Aussicht_Ost_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberger_W\u00fcrstchen_(10579337046).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacete_en_Serrano.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_Madrid_Julio_2016_(cropped).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_de_Comunicaciones_-_47.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Orly_Terminal_sud_(44204798301).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Phoenicopterus_ruber.101_-_Zoo_Aquarium_de_Madrid.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_de_Espa\u00f1a_de_Madrid_-_02.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Pl\u00f6nlein,_Rothenburg_ob_der_Tauber,_Alemania,_2023-06-17,_DD_37.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Portada_de_\"La_Bola\"-2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Restaurante_Lhardy-2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_-_Skyline_from_Burggarten_(3267782475).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_BW_25.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_ob_der_Tauber,_Georgengasse_und_'Wei\u00dfer_Turm'_(12171090104).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rue_de_la_Huchette_December_13,_2012.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte_Chapelle_-_Upper_level_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernab\u00e9u_Stadium_-_Exterior_01.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Sapin_de_No\u00ebl_parvis_de_Notre-Dame.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/St._Jakob_Kirche_Rothenburg_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Terminal_4_del_aeropuerto_de_Madrid-Barajas,_Espa\u00f1a,_2013-01-09,_DD_08.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Weihnachtsmarkt_Rudolfplatz_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Weihnachtsmarkt_am_K\u00f6lner_Dom.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Z\u00fclpicher_Stra\u00dfe,_K\u00f6ln,_Blick_Richtung_Nordosten-0622.jpg?width=1280"], "pages": ["bayern21-1", "bayern22-1", "disney-1", "disney-2", "disney-3", "disney-4", "disney-5", "eiffel-1", "eiffel-2", "eiffel-3", "eiffel-4", "eiffel-5", "eurostar-1", "eurostar-2", "eurostar-3", "eurostar-4", "eurostar-5", "ice-1", "saintechapelle-1", "saintechapelle-2", "saintechapelle-3", "saintechapelle-4", "saintechapelle-5"], "auto": "nico nati carlitos andrea"};
+const PUB = {"salt": "ux7IpPRG631i+TjMgBrhXw==", "iter": 310000, "check": "3gMFriKwKeqEORXDksGKS/5oplwOOY90OADGqEdD2AM//tg=", "lock": "https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao\u00fbt_2014_(2).jpg?width=1280", "photos": ["https://commons.wikimedia.org/wiki/Special:FilePath/2014_-_Sobrino_de_Bot\u00edn_(Casa_Bot\u00edn)_Restaurant,_Madrid,_Spain_(_Ank_Kumar_)_03.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/2026-09-03_-_Temple_of_Debod_in_Madrid_Spain_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/22-06-26_Spielzeugmuseum_N\u00fcrnberg.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/24.09.91_Rothenburg_ob_der_Tauber_212.074_(14764375229).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye_de_Saint-Germain-des-Pr\u00e9s_140131_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Aeropuertojosejoaquindeolmedo.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Alter_Peter_&_Christkindlmarkt.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Angelina_rue_de_Rivoli.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Arc_de_Triomphe_-_Ao\u00fbt_2026.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Augustiner_19-05-24_1135.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/BMW_Welt,_M\u00fanich,_Alemania16.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Bus_stop_Gare_de_Marne-la-Vall\u00e9e_Chessy_Nord,_Chessy,_2026.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Christkindlesmarkt_nuernberg.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Cologne_Rheinufer_Frankenwerft_Abend.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Cortylandia_2008_Sol_Madrid_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Crowd_in_the_Jardin_des_Tuileries,_Paris_July_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/DB_ICE_1_M\u00fcnchen_Hauptbahnhof_2015_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Deutsches_Museum,_Museumsinsel_-_geo.hlipp.de_-_201.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Deutsches_Museum_Portrait_4.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Du_Pain_et_des_Id\u00e9es,_34_rue_Yves_Toudic,_75010_Paris,_September_2017.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Fruit_shop,_Rue_Cler,_Paris_12_April_2011.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Gare-de-Paris-Nord-2026-06-msu--2418.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Gran_V\u00eda_(Madrid)_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Imhoff-Schokoladenmuseum,_K\u00f6ln-0988.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Kaufingerstra\u00dfe_2014-08-02.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Koeln_Hauptbahnhof_Luftaufnahme.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00e4the_Wohlfahrt_Weihnachtsdorf_in_Rothenburg_ob_der_Tauber.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6ln_-_Alter_Markt_03_ies.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6ln_-_Heumarkt_von_S\u00fcdwesten.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/K\u00f6lner_Dom_-_Westfassade_2022_ohne_Ger\u00fcst-0968_b.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao\u00fbt_2014_(2).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Ladur\u00e9e,_Champs-\u00c9lys\u00e9es_2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Le_sacre_coeur.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Madrid_Plaza_Mayor_(48733706273).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Marienplatz_M\u00fcnchen_Weihnachten_2013.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Mercado_de_San_Miguel_2025.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Monumento_a_Alfonso_XII_de_Espa\u00f1a_en_los_Jardines_del_Retiro_-_04.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Munich_Airport_Aerial_View_T1_T2_MAC.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_del_Prado_2016_(25185969599).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/M\u00fcnchen_Residenz_Kaiserhof_532.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Neues_Rathaus_M\u00fcnchen_2018.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Notre-Dame_de_Paris,_4_October_2017.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Nuremberg.Central_railway_station.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberg_Burg_ArM.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberg_Sinwellturm_Aussicht_Ost_01.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/N\u00fcrnberger_W\u00fcrstchen_(10579337046).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacete_en_Serrano.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_Madrid_Julio_2016_(cropped).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_de_Comunicaciones_-_47.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Paris_Orly_Terminal_sud_(44204798301).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Phoenicopterus_ruber.101_-_Zoo_Aquarium_de_Madrid.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Plaza_de_Espa\u00f1a_de_Madrid_-_02.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Pl\u00f6nlein,_Rothenburg_ob_der_Tauber,_Alemania,_2023-06-17,_DD_37.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Portada_de_\"La_Bola\"-2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rathaus_and_Marienplatz_from_Peterskirche_-_August_2006.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Restaurante_Lhardy-2009.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_-_Skyline_from_Burggarten_(3267782475).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_BW_25.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rothenburg_ob_der_Tauber,_Georgengasse_und_'Wei\u00dfer_Turm'_(12171090104).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Rue_de_la_Huchette_December_13,_2012.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Sainte_Chapelle_-_Upper_level_1.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Santiago_Bernab\u00e9u_Stadium_-_Exterior_01.JPG?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Sapin_de_No\u00ebl_parvis_de_Notre-Dame.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/St._Jakob_Kirche_Rothenburg_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Terminal_4_del_aeropuerto_de_Madrid-Barajas,_Espa\u00f1a,_2013-01-09,_DD_08.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Weihnachtsmarkt_Rudolfplatz_2014.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Weihnachtsmarkt_am_K\u00f6lner_Dom.jpg?width=1280", "https://commons.wikimedia.org/wiki/Special:FilePath/Z\u00fclpicher_Stra\u00dfe,_K\u00f6ln,_Blick_Richtung_Nordosten-0622.jpg?width=1280"], "pages": ["bayern21-1", "bayern22-1", "disney-1", "disney-2", "disney-3", "disney-4", "disney-5", "eiffel-1", "eiffel-2", "eiffel-3", "eiffel-4", "eiffel-5", "eurostar-1", "eurostar-2", "eurostar-3", "eurostar-4", "eurostar-5", "ice-1", "saintechapelle-1", "saintechapelle-2", "saintechapelle-3", "saintechapelle-4", "saintechapelle-5"], "auto": "nico nati carlitos andrea"};
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -403,7 +420,7 @@ async function start(k){
   $('#lock').hidden = true; $('#app').hidden = false; $('#tabs').hidden = false;
   $('#pass').value = '';
   initState(); renderAll();
-  const v = location.hash.slice(1); show(['hoy','dias','billetes','comer','mas'].includes(v) ? v : 'hoy');
+  const v = location.hash.slice(1); show(['hoy','dias','billetes','comer','fotos','mas'].includes(v) ? v : 'hoy');
 }
 
 /* ---------- state ---------- */
@@ -448,9 +465,10 @@ function show(v){
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   history.replaceState(null, '', '#' + v); window.scrollTo(0, 0);
+  if (v === 'fotos' && D && D.photoApi) loadGallery();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
-function renderAll(){ renderHoy(); renderDias(); renderBilletes(); renderComer(); renderMas(); }
+function renderAll(){ renderHoy(); renderDias(); renderBilletes(); renderComer(); renderFotos(); renderMas(); }
 
 /* ---------- item card ---------- */
 function itemHTML(it, d){
@@ -528,8 +546,8 @@ setInterval(() => { if (D && document.querySelector('#v-hoy.on [data-cd]')) tick
 
 
 /* ---------- álbum ---------- */
-function albumCard(label){
-  return '<div class="card album"><div class="pad"><div class="al-ic">' + I.camera + '</div><h3>' + esc(label) + '</h3><div class="txt">Suban aquí las fotos que tomaron. Todos las ven y al final del viaje hacemos el video.</div><div class="btns"><button class="btn gold" data-upload>' + I.camera + 'Subir fotos</button>' + (D.album ? '<a class="btn" href="' + esc(D.album) + '" target="_blank" rel="noopener">' + I.ext + 'Ver álbum</a>' : '') + '</div></div></div>';
+function albumCard(label, dayKey){
+  return '<div class="card album"><div class="pad"><div class="al-ic">' + I.camera + '</div><h3>' + esc(label) + '</h3><div class="txt">Elige todas las fotos del día de una vez y súbelas. Toda la familia las ve en la pestaña Fotos.</div><div class="btns"><label class="btn gold" for="picker" data-upday="' + esc(dayKey || '') + '">' + I.camera + 'Subir fotos</label><button class="btn" data-go="fotos">Ver fotos</button></div></div></div>';
 }
 function uploadSheet(){
   const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Subir fotos');
@@ -540,6 +558,90 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-upload]')) { uploadSheet(); return; }
   const sh = e.target.closest('.sheet'); if (sh && (e.target === sh || e.target.closest('[data-close-sheet]'))) { sh.remove(); }
 });
+
+
+/* ---------- fotos (subida a Drive) ---------- */
+const PEOPLE = ['Carlos','Andrea','Carlos Martín','Natalia','Nicolás'];
+let upDay = null, who = ls.get('vn26.who', ''), gallery = ls.get('vn26.gallery', []), galLoading = false, queue = [];
+const dayLabel = k => { const d = D.days.find(x => x.date === k); return d ? (WDL[d.wd] + ' ' + d.n + ' dic · ' + d.title) : (k === 'antes' ? 'Antes del viaje' : k); };
+const defaultDay = () => { const t = todayKey(); return D.days.some(d => d.date === t) ? t : (new Date() < START ? 'antes' : D.days[dayIdx].date); };
+const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + w;
+document.addEventListener('click', e => { const l = e.target.closest('[data-upday]'); if (l) { upDay = l.dataset.upday || defaultDay(); } }, true);
+function renderFotos(){
+  if (!upDay) upDay = defaultDay();
+  const days = ['antes'].concat(D.days.map(d => d.date));
+  let h = '<div class="head"><div class="sm">Toda la familia</div><h1>Fotos</h1></div><div class="wrap">';
+  if (!D.photoApi) h += '<div class="card"><div class="pad"><h3>Casi listo</h3><div class="txt">Falta activar el receptor de fotos en Google. Carlos lo autoriza una vez y esto empieza a funcionar.</div></div></div>';
+  h += '<div class="card upcard"><div class="pad"><h3>Subir fotos</h3><div class="txt">1. ¿Quién sube?</div><div class="chips">' + PEOPLE.map(p => '<button class="chipb' + (who === p ? ' on' : '') + '" data-who="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>';
+  h += '<div class="txt" style="margin-top:12px">2. ¿De qué día?</div><select id="upDaySel" class="sel">' + days.map(k => '<option value="' + k + '"' + (k === upDay ? ' selected' : '') + '>' + esc(dayLabel(k)) + '</option>').join('') + '</select>';
+  h += '<div class="btns"><label class="btn gold big" for="picker" data-upday="">' + I.camera + 'Elegir fotos y subir</label></div><div id="upList"></div></div></div>';
+  h += '<div class="galhead"><span class="sec" style="margin:0">Galería</span><button class="btn" id="galRefresh">Actualizar</button></div><div id="gal"></div></div>';
+  $('#v-fotos').innerHTML = h; renderGallery();
+  if (D.photoApi && !galLoading && $('#v-fotos').classList.contains('on')) loadGallery();
+}
+function renderGallery(){
+  const g = $('#gal'); if (!g) return;
+  if (!gallery.length) { g.innerHTML = '<p class="muted small" style="margin:8px 6px 20px">Todavía no hay fotos. ¡Sube las primeras!</p>'; return; }
+  const by = {}; gallery.forEach(f => (by[f.day] = by[f.day] || []).push(f));
+  const keys = Object.keys(by).sort();
+  g.innerHTML = keys.map(k => '<div class="galday"><h4>' + esc(dayLabel(k)) + ' <span>' + by[k].length + '</span></h4><div class="grid">' + by[k].sort((a, b) => a.t - b.t).map(f => '<button class="ph" data-ph="' + esc(f.id) + '" data-vid="' + (/^video/.test(f.type) ? 1 : 0) + '" aria-label="Foto de ' + esc(f.by || 'la familia') + '"><img loading="lazy" src="' + esc(thumb(f.id, 400)) + '" alt="">' + (/^video/.test(f.type) ? '<i class="play">▶</i>' : '') + '</button>').join('') + '</div></div>').join('');
+}
+async function loadGallery(){
+  galLoading = true;
+  try{ const r = await fetch(D.photoApi + '?token=' + encodeURIComponent(D.photoToken)); const j = await r.json(); if (j.ok){ gallery = j.files; ls.set('vn26.gallery', gallery); renderGallery(); } }
+  catch(e){ /* sin internet: se muestra la última lista guardada */ }
+  galLoading = false;
+}
+function fileToB64(blob){ return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(blob); }); }
+async function shrink(file){
+  if (!/^image\//.test(file.type) || /gif/.test(file.type)) return file;
+  try{
+    const url = URL.createObjectURL(file); const img = new Image(); img.src = url; await img.decode();
+    const max = 2560, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    return await new Promise(ok => c.toBlob(b => ok(b || file), 'image/jpeg', 0.86));
+  }catch(e){ return file; }
+}
+$('#picker').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  if (!D.photoApi){ toast('La subida aún no está activada'); return; }
+  if (!who){ who = PEOPLE[0]; }
+  const day = upDay || defaultDay();
+  show('fotos'); renderFotos();
+  const list = $('#upList'); let done = 0, fail = 0;
+  list.innerHTML = '<div class="uprow"><b id="upTxt">Subiendo 0 de ' + files.length + '…</b><div class="prog"><i id="upBar"></i></div><span class="small muted">No cierres la app hasta que termine.</span></div>';
+  const upd = () => { $('#upTxt').textContent = (done + fail < files.length ? 'Subiendo ' : 'Listo: ') + done + ' de ' + files.length + (fail ? ' · ' + fail + ' no se pudieron' : '') + (done + fail < files.length ? '…' : ' ✓'); $('#upBar').style.width = (100 * (done + fail) / files.length) + '%'; };
+  let i = 0;
+  async function worker(){
+    while (i < files.length){
+      const f = files[i++];
+      try{
+        if (/^video\//.test(f.type) && f.size > 30e6) throw new Error('video grande');
+        const b = await shrink(f); const data = await fileToB64(b);
+        const name = (f.name || 'foto').replace(/\.(heic|heif|png)$/i, '.jpg');
+        const r = await fetch(D.photoApi, {method:'POST', body: JSON.stringify({token: D.photoToken, day, by: who, name, type: b.type || f.type, data})});
+        const j = await r.json(); if (!j.ok) throw new Error(j.error);
+        gallery.push({id: j.id, day, type: b.type || f.type, by: who, t: Date.now()}); done++;
+      }catch(err){ fail++; }
+      upd();
+    }
+  }
+  await Promise.all([worker(), worker()]);
+  ls.set('vn26.gallery', gallery); renderGallery();
+  if (fail) toast('Algunos archivos no subieron (videos de más de 30 MB o sin señal)'); else toast('¡Fotos subidas!');
+});
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-who]'); if (w){ who = w.dataset.who; ls.set('vn26.who', who); document.querySelectorAll('[data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === who)); return; }
+  if (e.target.closest('#galRefresh')){ toast('Actualizando…'); loadGallery(); return; }
+  const ph = e.target.closest('[data-ph]'); if (ph){
+    const id = ph.dataset.ph;
+    if (ph.dataset.vid === '1'){ window.open('https://drive.google.com/file/d/' + encodeURIComponent(id) + '/view', '_blank'); return; }
+    $('#vTitle').textContent = 'Foto'; $('#vScroll').classList.remove('zoom'); $('#vScroll').innerHTML = '<img src="' + esc(thumb(id, 2000)) + '" alt="Foto del viaje">'; $('#viewer').hidden = false; document.body.style.overflow = 'hidden';
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'upDaySel') upDay = e.target.value; });
 
 /* ---------- HOY ---------- */
 function renderHoy(){
@@ -577,7 +679,7 @@ function renderHoy(){
     const stayKey = d.sleep && Object.keys(D.stays).find(k => D.cities[k] && d.sleep.includes(D.cities[k].name));
     h += '<div class="row2" style="margin-top:6px">';
     if (nxt) h += '<a class="tile" href="' + esc(nxt.q ? dir(nxt.q) : '#') + '" target="_blank" rel="noopener"><div class="ic" style="background:#fff1d6;color:#b77a12">' + I.nav + '</div><b>' + esc(nxt.t) + ' · ' + esc(nxt.title) + '</b><span>Siguiente · toca para ir</span></a>';
-    h += '<button class="tile" data-upload><div class="ic" style="background:#fde6e2;color:var(--red)">' + I.camera + '</div><b>Subir fotos de hoy</b><span>Al álbum de la familia</span></button>';
+    h += '<label class="tile" for="picker" data-upday="' + esc(d.date) + '"><div class="ic" style="background:#fde6e2;color:var(--red)">' + I.camera + '</div><b>Subir fotos de hoy</b><span>Elige varias a la vez</span></label>';
     if (stayKey) h += '<a class="tile" href="' + esc(dir(D.stays[stayKey].q)) + '" target="_blank" rel="noopener"><div class="ic" style="background:#e0f2e9;color:var(--green)">' + I.bed + '</div><b>Volver a casa</b><span>' + esc(D.stays[stayKey].addr) + '</span></a>';
     h += '</div>';
     h += '<div class="sec">Plan de hoy</div><div class="prog" data-prog="' + D.days.indexOf(d) + '"><i></i></div><div style="height:14px"></div>';
@@ -604,7 +706,7 @@ function renderDias(){
   if (d.sleep) h += '<p class="sleep">' + I.bed.replace('<svg', '<svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px"') + (/^en /i.test(d.sleep) ? 'Duermen ' + esc(d.sleep.charAt(0).toLowerCase() + d.sleep.slice(1)) : 'Duermen en ' + esc(d.sleep)) + '</p>';
   h += '<div class="prog" style="margin:0 20px 16px" data-prog="' + dayIdx + '"><i></i></div>';
   h += '<div class="tl">' + d.items.map(it => itemHTML(it, d)).join('') + '</div>';
-  h += '<div style="margin:4px 16px 14px">' + albumCard('Fotos del ' + d.n + ' de diciembre') + '</div>';
+  h += '<div style="margin:4px 16px 14px">' + albumCard('Fotos del ' + d.n + ' de diciembre', d.date) + '</div>';
   h += '<div class="pager">' + (dayIdx > 0 ? '<button class="btn" data-day="' + (dayIdx - 1) + '">' + I.left + 'Día anterior</button>' : '<span></span>') + (dayIdx < D.days.length - 1 ? '<button class="btn" data-day="' + (dayIdx + 1) + '">Día siguiente' + I.right + '</button>' : '') + '</div>';
   $('#v-dias').innerHTML = h; updateProgress();
   const on = $('#strip .on'); if (on) $('#strip').scrollLeft = on.offsetLeft - 120;
@@ -693,13 +795,13 @@ function renderMas(){
   const done = D.todo.filter(t => todo[t.id]).length;
   let h = '<div class="head"><div class="sm">Antes y durante el viaje</div><h1>Más</h1></div><div class="wrap">';
   h += '<div class="sec">Pendientes · ' + done + ' de ' + D.todo.length + '</div><div class="card">' + D.todo.map(t => '<div class="li' + (todo[t.id] ? ' done' : '') + '"><button class="cb' + (todo[t.id] ? ' on' : '') + '" data-todo="' + esc(t.id) + '" aria-label="Marcar">' + (todo[t.id] ? I.check : '') + '</button><div style="flex:1"><b>' + esc(t.t) + '</b><span>' + esc(t.d) + '</span>' + (t.url ? '<a class="copy" style="margin:4px 0 0;display:inline-block" href="' + esc(t.url) + '" target="_blank" rel="noopener">Abrir web</a>' : '') + '</div></div>').join('') + '</div>';
-  h += '<div class="sec">Álbum del viaje</div>' + albumCard('Navidad Europa 2026');
+  h += '<div class="sec">Dónde comer</div><div class="card"><div class="pad"><div class="txt">Restaurantes recomendados en cada ciudad.</div><div class="btns"><button class="btn gold" data-go="comer">' + I.pin + 'Ver restaurantes</button></div></div></div>';
   h += '<div class="sec">Emergencias</div><div class="card"><div class="pad"><h3>112</h3><div class="txt">Número único de emergencias en Francia, Alemania y España. Gratis desde cualquier teléfono.</div><div class="btns"><a class="btn gold" href="tel:112">' + I.phone + 'Llamar al 112</a></div></div></div>';
   h += '<div class="sec">Consejos</div><div class="card">' + D.tips.map(t => '<div class="li"><div><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div></div>').join('') + '</div>';
   h += '<div class="sec">Sin internet</div><div class="card"><div class="pad"><h3>Descargar todo</h3><div class="txt">El itinerario y los billetes ya quedan guardados al abrir la app. Para tener también todas las fotos sin conexión, toca el botón con Wi-Fi.</div><div class="prog"><i id="dlBar"></i></div><div class="note" id="dlTxt"></div><div class="btns"><button class="btn gold" id="dlAll">Descargar fotos y billetes</button></div></div></div>';
   h += '<p class="credit">Fotos de Wikimedia Commons (licencias libres CC).</p>';
   if (!PUB.auto) h += '<div class="sec">Seguridad</div><div class="card"><div class="pad"><div class="txt">Los datos están cifrados y solo se abren con la frase. Si prestas el teléfono, puedes bloquearla.</div><div class="btns"><button class="btn" id="lockBtn">Bloquear app</button></div></div></div>';
-  h += '<p class="credit" style="margin-bottom:20px">Versión 1e69353fd2</p></div>';
+  h += '<p class="credit" style="margin-bottom:20px">Versión a47e5e16fb</p></div>';
   $('#v-mas').innerHTML = h;
 }
 document.addEventListener('click', async e => {
@@ -721,7 +823,7 @@ async function downloadAll(){
   txt.textContent = fail ? ('Listo: ' + ok + ' guardados, ' + fail + ' fallaron. Vuelve a intentar con Wi-Fi.') : 'Listo: todo guardado para usar sin internet.';
   $('#dlAll').disabled = false;
 }
-window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (D && ['hoy','dias','billetes','comer','mas'].includes(v)) show(v); });
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (D && ['hoy','dias','billetes','comer','fotos','mas'].includes(v)) show(v); });
 </script>
 </body>
 </html>
