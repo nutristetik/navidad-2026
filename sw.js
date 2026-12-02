@@ -1,5 +1,5 @@
 // Navidad 2026 — service worker (offline)
-const VER = '4079d75401';
+const VER = '8f50b0b07d';
 const SHELL = 'vn26-shell-' + VER;
 const PHOTOS = 'vn26-photos-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './c.bin',
