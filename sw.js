@@ -1,9 +1,9 @@
 // Navidad 2026 — service worker (offline)
-const VER = '1df9833978';
+const VER = '29af6a1d0f';
 const SHELL = 'vn26-shell-' + VER;
 const PHOTOS = 'vn26-photos-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './c.bin',
-  './family.jpg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'].concat(["t/bayern21-1.bin", "t/bayern22-1.bin", "t/eiffel-1.bin", "t/eiffel-2.bin", "t/eiffel-3.bin", "t/eiffel-4.bin", "t/eiffel-5.bin", "t/eurostar-1.bin", "t/eurostar-2.bin", "t/eurostar-3.bin", "t/eurostar-4.bin", "t/eurostar-5.bin", "t/ice-1.bin", "t/saintechapelle-1.bin", "t/saintechapelle-2.bin", "t/saintechapelle-3.bin", "t/saintechapelle-4.bin", "t/saintechapelle-5.bin"].map(p => './' + p));
+  './family.jpg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'].concat(["t/bayern21-1.bin", "t/bayern22-1.bin", "t/disney-1.bin", "t/disney-2.bin", "t/disney-3.bin", "t/disney-4.bin", "t/disney-5.bin", "t/eiffel-1.bin", "t/eiffel-2.bin", "t/eiffel-3.bin", "t/eiffel-4.bin", "t/eiffel-5.bin", "t/eurostar-1.bin", "t/eurostar-2.bin", "t/eurostar-3.bin", "t/eurostar-4.bin", "t/eurostar-5.bin", "t/ice-1.bin", "t/saintechapelle-1.bin", "t/saintechapelle-2.bin", "t/saintechapelle-3.bin", "t/saintechapelle-4.bin", "t/saintechapelle-5.bin"].map(p => './' + p));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
