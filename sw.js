@@ -1,5 +1,5 @@
 // Navidad 2026 — service worker (offline)
-const VER = 'bc30aa7b7a';
+const VER = 'ab875e25f3';
 const SHELL = 'vn26-shell-' + VER;
 const PHOTOS = 'vn26-photos-v1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './c.bin',
@@ -17,25 +17,28 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    // network-first for the page and data (so updates arrive), cache fallback offline
-    const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/c.bin');
-    if (isDoc) {
-      e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req.mode === 'navigate' ? './' : req, cp)); return r; })
-        .catch(() => caches.match(req.mode === 'navigate' ? './' : req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
+    const isNav = req.mode === 'navigate' || url.pathname.endsWith('/index.html');
+    const isData = url.pathname.endsWith('/c.bin');
+    if (isData && url.searchParams.has('fresh')) {
+      // explicit refresh from the app: network, then update the cache
+      e.respondWith(fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(SHELL).then(c => c.put('./c.bin', cp)); } return r; }));
+      return;
+    }
+    if (isNav || isData) {
+      // instant from cache, update in the background (stale-while-revalidate)
+      const key = isNav ? './' : './c.bin';
+      e.respondWith(caches.open(SHELL).then(c => c.match(key, { ignoreSearch: true }).then(hit => {
+        const net = fetch(req).then(r => { if (r.ok) c.put(key, r.clone()); return r; });
+        if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+        return net.catch(() => caches.match('./index.html'));
+      })));
       return;
     }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
     return;
   }
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req).then(r => { c.put(req.url, r.clone()); return r; }))));
-    return;
-  }
-  if (url.hostname === 'drive.google.com' && url.pathname === '/thumbnail') {
-    e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req.url, { mode: 'no-cors' }).then(r => { c.put(req.url, r.clone()); return r; }))));
-    return;
-  }
-  if (url.hostname.endsWith('wikimedia.org')) {
-    e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req.url, { mode: 'no-cors' }).then(r => { c.put(req.url, r.clone()); return r; }))));
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' ||
+      (url.hostname === 'drive.google.com' && url.pathname === '/thumbnail') || url.hostname.endsWith('wikimedia.org')) {
+    e.respondWith(caches.open(PHOTOS).then(c => c.match(req.url).then(hit => hit || fetch(req.url, url.hostname.startsWith('fonts') ? undefined : { mode: 'no-cors' }).then(r => { c.put(req.url, r.clone()); return r; }))));
   }
 });
